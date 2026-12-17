@@ -69,8 +69,8 @@ namespace IT_services2
             try
             {
                 string number = textBoxNumber.Text.Trim();
-                DateTime date = dateTimePickerDate.Value;
-                DateTime endDate = dateTimePickerEndDate.Value;
+                DateTime date = dateTimePickerDate.Value.ToUniversalTime();
+                DateTime endDate = dateTimePickerEndDate.Value.ToUniversalTime();
                 decimal amount = numericUpDownAmount.Value;
 
                 if (comboBoxOrganization.SelectedItem == null)
@@ -140,7 +140,16 @@ namespace IT_services2
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string message = ex.Message;
+                Exception inner = ex.InnerException;
+                int level = 1;
+                while (inner != null)
+                {
+                    message += "\n\n[" + level + "] " + inner.Message;
+                    inner = inner.InnerException;
+                    level++;
+                }
+                MessageBox.Show(message, "Ошибка при сохранении", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

@@ -84,6 +84,9 @@ namespace IT_services2
         private void LoadList()
         {
             dataGridViewData.DataSource = _systemRepository.GetAll();
+
+            dataGridViewData.Columns["ContractSystems"].Visible = false;
+            dataGridViewData.Columns["Organization"].Visible = false;
         }
 
         private bool TryGetIdentifierFromSelectedRow(out int id)

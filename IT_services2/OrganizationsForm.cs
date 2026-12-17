@@ -11,7 +11,6 @@ namespace IT_services2
     {
         private readonly IUnityContainer _container;
         private readonly IOrganizationRepository _organizationRepository;
-
         public OrganizationsForm(IUnityContainer container, IOrganizationRepository organizationRepository)
         {
             InitializeComponent();
@@ -23,7 +22,8 @@ namespace IT_services2
         {
             try
             {
-                _container.Resolve<OrganizationForm>().ShowDialog();
+                _container.Resolve<OrganizationForm>(
+                    new ParameterOverride("organization", (Organization)null)).ShowDialog();
                 LoadList();
             }
             catch (Exception ex)
@@ -46,9 +46,15 @@ namespace IT_services2
                     return;
                 }
 
-                _container.Resolve<OrganizationForm>(
-                    new ParameterOverride("organization", organization)).ShowDialog();
-                LoadList();
+                var form = _container.Resolve<OrganizationForm>(
+                    new ParameterOverride("organization", organization));
+
+                var result = form.ShowDialog();
+
+                if (result == DialogResult.OK)
+                {
+                    LoadList();
+                }
             }
             catch (Exception ex)
             {
@@ -83,7 +89,20 @@ namespace IT_services2
 
         private void LoadList()
         {
-            dataGridViewData.DataSource = _organizationRepository.GetAll();
+            // Полный сброс привязки
+            dataGridViewData.DataSource = null;
+
+            // Получаем свежие данные
+            var organizations = _organizationRepository.GetAll();
+
+            // Привязываем напрямую
+            dataGridViewData.DataSource = organizations;
+
+            dataGridViewData.Columns["Systems"].Visible = false;
+            dataGridViewData.Columns["Contracts"].Visible = false;
+
+            // Принудительная перерисовка
+            dataGridViewData.Refresh();
         }
 
         private bool TryGetIdentifierFromSelectedRow(out int id)

@@ -33,6 +33,10 @@ namespace IT_services2
         private void LoadList()
         {
             dataGridViewData.DataSource = _contractRepository.GetAll();
+
+            dataGridViewData.Columns["Organization"].Visible = false;
+            dataGridViewData.Columns["ContractSystems"].Visible = false;
+            dataGridViewData.Columns["Employee"].Visible = false;
         }
 
         private void ContractsForm_Load(object sender, EventArgs e)

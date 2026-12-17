@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,27 +10,41 @@ namespace IT_services2.Entities
 {
     public class ITSystem
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; }
-        public string Description { get; private set; }
-        public int OrganizationId { get; private set; }
+        protected ITSystem() { }
+
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; protected internal set; }
+
+        [Required]
+        [MaxLength(255)]
+        public string Name { get; protected internal set; }
+
+        public string Description { get; protected internal set; }
+
+        [Required]
+        public int OrganizationId { get; protected internal set; }
+
+        [ForeignKey(nameof(OrganizationId))]
+        public virtual Organization Organization { get; protected internal set; }
+        public virtual ICollection<Contract_System> ContractSystems { get; protected internal set; } = new List<Contract_System>();
 
         private ITSystem(int id, string name, string description, int organizationId)
         {
             Id = id;
             Name = name;
-            Description = description;
+            Description = description ?? string.Empty;
             OrganizationId = organizationId;
         }
 
         public static ITSystem Create(int id, string name, string description, int organizationId)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentNullException(nameof(name), "Название системы не может быть пустым.");
+                throw new ArgumentNullException(nameof(name));
             if (organizationId <= 0)
                 throw new ArgumentException("ID организации должен быть положительным.", nameof(organizationId));
 
-            return new ITSystem(id, name, description ?? string.Empty, organizationId);
+            return new ITSystem(id, name, description, organizationId);
         }
     }
 }

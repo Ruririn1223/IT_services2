@@ -2,6 +2,7 @@
 using System.Windows.Forms;
 using IT_services2.Entities;
 using IT_services2.Repositories;
+using Unity;
 
 namespace IT_services2
 {
@@ -10,13 +11,7 @@ namespace IT_services2
         private readonly IOrganizationRepository _organizationRepository;
         private readonly Organization _organization;
 
-        // Конструктор для создания новой организации
-        public OrganizationForm(IOrganizationRepository organizationRepository)
-            : this(organizationRepository, null)
-        {
-        }
-
-        // Конструктор для редактирования существующей
+        [InjectionConstructor]
         public OrganizationForm(IOrganizationRepository organizationRepository, Organization organization)
         {
             InitializeComponent();

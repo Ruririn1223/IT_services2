@@ -1,23 +1,54 @@
-﻿using System;
+﻿using IT_services2.Entities.Enums;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using IT_services2.Entities.Enums;
 
 namespace IT_services2.Entities
 {
     public class Contract
     {
-        public int Id { get; private set; }
-        public string Number { get; private set; }
-        public DateTime Date { get; private set; }
-        public DateTime EndDate { get; private set; }
-        public decimal Amount { get; private set; }
-        public int OrganizationId { get; private set; }
-        public int EmployeeId { get; private set; }
-        public Status Status { get; private set; }
-        public Flags Flags { get; private set; }
+        protected Contract() { }
+
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; protected internal set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Number { get; protected internal set; }
+
+        [Required]
+        public DateTime Date { get; protected internal set; }
+
+        [Required]
+        public DateTime EndDate { get; protected internal set; }
+
+        [Required]
+        [Column(TypeName = "numeric(15,2)")]
+        public decimal Amount { get; protected internal set; }
+
+        [Required]
+        public int OrganizationId { get; protected internal set; }
+
+        [Required]
+        public int EmployeeId { get; protected internal set; }
+
+        public Status Status { get; protected internal set; }
+
+        public Flags Flags { get; protected internal set; }
+
+        // Навигационные свойства
+        [ForeignKey(nameof(OrganizationId))]
+        public virtual Organization Organization { get; protected internal set; }
+
+        [ForeignKey(nameof(EmployeeId))]
+        public virtual Employee Employee { get; protected internal set; }
+
+        public virtual ICollection<Contract_System> ContractSystems { get; protected internal set; } = new List<Contract_System>();
 
         private Contract(int id, string number, DateTime date, DateTime endDate,
             decimal amount, int organizationId, int employeeId,
@@ -39,7 +70,7 @@ namespace IT_services2.Entities
             Status status, Flags flags)
         {
             if (string.IsNullOrWhiteSpace(number))
-                throw new ArgumentNullException(nameof(number), "Номер договора не может быть пустым.");
+                throw new ArgumentNullException(nameof(number));
             if (endDate <= date)
                 throw new ArgumentException("Дата окончания должна быть позже даты начала.", nameof(endDate));
             if (amount < 0)
