@@ -70,9 +70,41 @@ namespace IT_services2
                 MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void MenuItemReports_Click(object sender, EventArgs e)
+        private void MenuItemDirectoryReport_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Раздел в разработке", "Отчеты", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                // Unity сам построит DirectoryReport из репозиториев и внедрит в форму
+                _container.Resolve<DirectoryReportForm>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void MenuItemOperationsReport_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<OperationsReportForm>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void MenuItemChartReport_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<ChartReportForm>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

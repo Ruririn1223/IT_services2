@@ -25,7 +25,9 @@
             this.menuItemEmployees = new System.Windows.Forms.ToolStripMenuItem();
             this.menuItemSystems = new System.Windows.Forms.ToolStripMenuItem();
             this.menuItemContracts = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuItemReportsPlaceholder = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemDirectoryReport = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemOperationsReport = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuItemChartReport = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -62,7 +64,9 @@
             // menuReports
             // 
             this.menuReports.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.menuItemReportsPlaceholder});
+            this.menuItemDirectoryReport,
+            this.menuItemOperationsReport,
+            this.menuItemChartReport});
             this.menuReports.Name = "menuReports";
             this.menuReports.Size = new System.Drawing.Size(74, 20);
             this.menuReports.Text = "Отчеты";
@@ -95,12 +99,26 @@
             this.menuItemContracts.Text = "Договоры";
             this.menuItemContracts.Click += new System.EventHandler(this.MenuItemContracts_Click);
             // 
-            // menuItemReportsPlaceholder
+            // menuItemDirectoryReport
             // 
-            this.menuItemReportsPlaceholder.Name = "menuItemReportsPlaceholder";
-            this.menuItemReportsPlaceholder.Size = new System.Drawing.Size(180, 22);
-            this.menuItemReportsPlaceholder.Text = "(пока пусто)";
-            this.menuItemReportsPlaceholder.Click += new System.EventHandler(this.MenuItemReports_Click);
+            this.menuItemDirectoryReport.Name = "menuItemDirectoryReport";
+            this.menuItemDirectoryReport.Size = new System.Drawing.Size(250, 22);
+            this.menuItemDirectoryReport.Text = "Справочники (Word)...";
+            this.menuItemDirectoryReport.Click += new System.EventHandler(this.MenuItemDirectoryReport_Click);
+            // 
+            // menuItemOperationsReport
+            // 
+            this.menuItemOperationsReport.Name = "menuItemOperationsReport";
+            this.menuItemOperationsReport.Size = new System.Drawing.Size(250, 22);
+            this.menuItemOperationsReport.Text = "Операции (Excel)...";
+            this.menuItemOperationsReport.Click += new System.EventHandler(this.MenuItemOperationsReport_Click);
+            // 
+            // menuItemChartReport
+            // 
+            this.menuItemChartReport.Name = "menuItemChartReport";
+            this.menuItemChartReport.Size = new System.Drawing.Size(250, 22);
+            this.menuItemChartReport.Text = "Диаграмма (PDF)...";
+            this.menuItemChartReport.Click += new System.EventHandler(this.MenuItemChartReport_Click);
             // 
             // MainForm
             // 
@@ -128,6 +146,8 @@
         private System.Windows.Forms.ToolStripMenuItem menuItemEmployees;
         private System.Windows.Forms.ToolStripMenuItem menuItemSystems;
         private System.Windows.Forms.ToolStripMenuItem menuItemContracts;
-        private System.Windows.Forms.ToolStripMenuItem menuItemReportsPlaceholder;
+        private System.Windows.Forms.ToolStripMenuItem menuItemDirectoryReport;
+        private System.Windows.Forms.ToolStripMenuItem menuItemOperationsReport;
+        private System.Windows.Forms.ToolStripMenuItem menuItemChartReport;
     }
 }

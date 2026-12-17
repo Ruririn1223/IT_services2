@@ -1,9 +1,10 @@
 ﻿using IT_services2;
+using IT_services2.Reports;
 using IT_services2.Repositories;
 using IT_services2.Repositories.Implementation;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using Microsoft.EntityFrameworkCore;
 using Serilog;
 using Serilog.Extensions.Logging;
 using System;
@@ -128,6 +129,16 @@ namespace IT_services
             container.RegisterType<SystemForm>(new Unity.Lifetime.TransientLifetimeManager());
             container.RegisterType<ContractsForm>(new Unity.Lifetime.TransientLifetimeManager());
             container.RegisterType<ContractForm>(new Unity.Lifetime.TransientLifetimeManager());
+
+            // Регистрация отчетов
+            container.RegisterType<DirectoryReport>();
+            container.RegisterType<OperationsReport>();
+            container.RegisterType<ChartReport>();
+
+            // Регистрация форм отчетов
+            container.RegisterType<DirectoryReportForm>();
+            container.RegisterType<OperationsReportForm>();
+            container.RegisterType<ChartReportForm>();
 
             return container;
         }
